@@ -1,0 +1,11 @@
+
+/.gradle
+/captures/
+/local.properties
+GeneratedPluginRegistrant.java
+.cxx/
+
+# Keamanan signing Android
+key.properties
+**/*.keystore
+**/*.jks

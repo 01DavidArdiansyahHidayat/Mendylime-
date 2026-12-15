@@ -1,0 +1,63 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null && request.auth.token.email_verified == true; }
+    function isAdmin() { return signedIn() && request.auth.token.admin == true; }
+    function owns(uid) { return request.auth != null && request.auth.uid == uid; }
+
+    match /users/{uid} {
+      allow create: if owns(uid)
+        && request.resource.data.uid == uid
+        && ((request.resource.data.role == 'mahasiswa' && request.resource.data.accountStatus == 'aktif')
+          || (request.resource.data.role == 'psikolog' && request.resource.data.accountStatus == 'menunggu'));
+      allow read: if owns(uid) || isAdmin() || (signedIn() && resource.data.role == 'psikolog' && resource.data.accountStatus == 'aktif');
+      allow update: if (owns(uid)
+        && request.resource.data.role == resource.data.role
+        && request.resource.data.accountStatus == resource.data.accountStatus)
+        || isAdmin();
+      allow delete: if isAdmin() || owns(uid);
+
+      match /private/{document} {
+        allow read, write: if owns(uid);
+      }
+    }
+
+    match /app_config/{document} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    match /professional_chats/{conversationId} {
+      function participant() {
+        return signedIn()
+          && request.auth.uid in resource.data.participantUids;
+      }
+      allow read: if participant();
+      allow create: if signedIn()
+        && request.auth.uid == request.resource.data.studentUid
+        && request.resource.data.participantUids is list
+        && request.resource.data.participantUids.size() == 2
+        && request.resource.data.studentUid == request.auth.uid
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'mahasiswa'
+        && request.resource.data.psychologistUid in request.resource.data.participantUids
+        && get(/databases/$(database)/documents/users/$(request.resource.data.psychologistUid)).data.role == 'psikolog'
+        && get(/databases/$(database)/documents/users/$(request.resource.data.psychologistUid)).data.accountStatus == 'aktif';
+      allow update: if participant()
+        && request.resource.data.participantUids == resource.data.participantUids;
+      allow delete: if isAdmin();
+      match /messages/{messageId} {
+        allow read: if signedIn()
+          && request.auth.uid in get(/databases/$(database)/documents/professional_chats/$(conversationId)).data.participantUids;
+        allow create: if signedIn()
+          && request.resource.data.senderUid == request.auth.uid
+          && request.auth.uid in get(/databases/$(database)/documents/professional_chats/$(conversationId)).data.participantUids
+          && ((request.resource.data.senderRole == 'mahasiswa' && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'mahasiswa')
+            || (request.resource.data.senderRole == 'psikolog' && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'psikolog' && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.accountStatus == 'aktif'))
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 6000;
+        allow update, delete: if false;
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+build/
+coverage/
+.idea/
+.vscode/
+*.iml
+
+# Secrets and local Firebase configuration
+.env
+backend/.env
+**/service-account*.json
+**/*-service-account*.json

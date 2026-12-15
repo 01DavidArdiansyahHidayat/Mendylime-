@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "127559629430",
+    "project_id": "mendylime-cda7c",
+    "storage_bucket": "mendylime-cda7c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:127559629430:android:085384f60b32e011e23d57",
+        "android_client_info": {
+          "package_name": "com.example.mendlyme"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB_0qCL2N-fIvSmhaG8KiupBx_xfb7px1E"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

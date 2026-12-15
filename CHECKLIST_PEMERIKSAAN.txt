@@ -1,0 +1,40 @@
+CHECKLIST PEMERIKSAAN IMPLEMENTASI ROLE PSIKOLOG
+
+Implementasi:
+[✓] Registrasi menawarkan role Mahasiswa dan Psikolog saja.
+[✓] Role Admin tidak dapat dipilih melalui registrasi publik.
+[✓] Pengajuan Psikolog wajib mengisi nomor profesional dan bidang keahlian.
+[✓] Akun Psikolog baru memiliki status menunggu.
+[✓] Login menolak akun Psikolog yang menunggu atau ditolak.
+[✓] Admin mendapat menu Verifikasi Psikolog.
+[✓] Admin dapat menyetujui atau menolak pengajuan.
+[✓] Login dan pemulihan sesi mengarahkan role Psikolog yang aktif ke dashboard Psikolog.
+[✓] Model akun menyimpan status, nomor profesional, dan bidang keahlian.
+[✓] Data lama tetap dapat dibaca karena field baru memakai nilai default saat JSON lama dimuat.
+[✓] Dashboard Psikolog menjelaskan bahwa konsultasi nyata memerlukan backend.
+
+Pemeriksaan kedua (review kode dan konsistensi):
+[✓] Semua pemanggilan AppUser yang ada tetap mengisi field wajib dan field baru memiliki default.
+[✓] updateProfile mempertahankan role dan metadata Psikolog.
+[✓] Daftar akun mahasiswa tidak mencampur akun Psikolog atau Admin.
+[✓] Fungsi reviewPsychologist memeriksa sesi Admin sebelum mengubah status.
+[✓] Status diserialisasi ke SharedPreferences melalui mekanisme penyimpanan yang sudah ada.
+
+Batasan pengujian:
+[!] Flutter/Dart SDK tidak tersedia pada lingkungan pengerjaan ini, sehingga `flutter analyze`, `flutter test`, dan build APK tidak dapat dijalankan di sini. Pemeriksaan di atas adalah pemeriksaan statis/manual, bukan bukti kompilasi berhasil.
+[!] Penyimpanan masih lokal menggunakan SharedPreferences. Ini prototipe, bukan kontrol akses aman untuk produksi. Untuk penggunaan nyata, autentikasi, verifikasi kredensial profesional, role/permission, dan data konsultasi harus dipindahkan ke backend yang aman.
+[!] Nomor profesional yang dimasukkan belum diverifikasi otomatis ke registri resmi; keputusan persetujuan masih dilakukan Admin secara manual.
+
+
+IMPLEMENTASI CHAT MAHASISWA-PSIKOLOG (revisi lanjutan):
+[✓] Mahasiswa dapat memilih psikolog yang sudah disetujui Admin.
+[✓] Pesan chat profesional disimpan dengan ID mahasiswa dan ID psikolog tujuan.
+[✓] Balasan psikolog memakai ID percakapan mahasiswa yang sama.
+[✓] Dashboard psikolog menampilkan Inbox mahasiswa yang pernah mengirim pesan kepadanya.
+[✓] Psikolog dapat membuka percakapan dan mengirim balasan.
+[✓] Model ChatMessage membaca data lama karena psikologId bersifat opsional.
+[✓] Balasan otomatis bot pada Chat Profesional dihapus; hanya Chat AI yang membalas otomatis.
+[✓] Tinjauan kedua dilakukan pada jalur penyimpanan/pembacaan pesan, pemeriksaan role pengirim, dan kompatibilitas field JSON lama.
+[!] Fitur chat ini bekerja sebagai prototipe pada perangkat/instalasi yang memakai penyimpanan lokal yang sama. Data SharedPreferences tidak dibagikan antar-HP atau instalasi berbeda.
+[!] Belum ada push notification saat aplikasi ditutup. Untuk komunikasi lintas perangkat perlu backend (misalnya Firebase) dan aturan keamanan server.
+[!] Flutter/Dart SDK tidak tersedia di lingkungan pengerjaan, jadi flutter analyze/test/build tidak dapat dijalankan. Pemeriksaan dua kali ini statis/manual dan pemeriksaan integritas ZIP, bukan klaim build sukses.
