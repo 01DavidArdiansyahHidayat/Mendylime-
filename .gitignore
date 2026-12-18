@@ -14,3 +14,6 @@ coverage/
 backend/.env
 **/service-account*.json
 **/*-service-account*.json
+backend/secrets/
+backend/.env
+node_modules/ 
